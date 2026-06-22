@@ -1,0 +1,15 @@
+# Core
+anthropic>=0.30.0
+
+# Dashboard
+streamlit>=1.35.0
+
+# Integrations (install as needed)
+requests>=2.31.0
+
+# Google APIs (optional - for Drive + Calendar)
+# google-api-python-client>=2.130.0
+# google-auth>=2.29.0
+
+# Uncomment above when connecting Google Drive and Calendar.
+# Klaviyo and Canva integrations use requests (already included).

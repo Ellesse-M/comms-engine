@@ -1,0 +1,16 @@
+{
+  "photoshoot_lead_time_weeks": 2,
+  "spec_submission_buffer_weeks": 1,
+  "review_window_hours": 12,
+  "reminder_interval_minutes": 30,
+  "escalation_start_after_hours": 6,
+  "meeting_scheduling_window_hours": 48,
+  "meeting_duration_minutes": 30,
+  "soft_launch_lead_days": 7,
+  "_notes": {
+    "photoshoot_lead_time": "Shoot day through edited/final assets. Used to calculate imagery point-of-no-return.",
+    "spec_submission_buffer": "Specs must be submitted this many weeks before inventory arrives so Ops can complete ERP/site.",
+    "review_window": "How long the approver has to complete Gate 1 or Gate 2 before the system escalates.",
+    "soft_launch_lead_days": "Top wholesale accounts can receive comms this many days before official launch."
+  }
+}

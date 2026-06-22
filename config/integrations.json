@@ -1,0 +1,52 @@
+{
+  "slack": {
+    "bot_token": "",
+    "review_channel_webhook": "",
+    "channels": {
+      "marketing": "",
+      "operations": "",
+      "cx_fulfillment": ""
+    },
+    "approver_slack_id": "",
+    "_setup": "Create Slack app at api.slack.com/apps. Enable Incoming Webhooks + chat:write scope. Create one webhook per channel."
+  },
+  "klaviyo": {
+    "api_key": "",
+    "segments": {
+      "wholesale": "",
+      "trade": ""
+    },
+    "_setup": "Go to Klaviyo > Settings > API Keys. Create private key with Campaigns + Lists write access. Add segment IDs for wholesale and trade lists."
+  },
+  "canva": {
+    "api_token": "",
+    "brand_templates": {
+      "social_post": "",
+      "email_header": "",
+      "line_sheet": ""
+    },
+    "_setup": "Requires Canva for Teams. Go to canva.com/developers > Create App > generate API token. Add template IDs for each brand template."
+  },
+  "google_drive": {
+    "folder_id": "",
+    "credentials_path": "",
+    "_setup": "Enable Drive API in Google Cloud Console. Create service account or OAuth credentials. Share a folder with the service account email."
+  },
+  "google_calendar": {
+    "calendar_id": "primary",
+    "credentials_path": "",
+    "attendees": {
+      "marketing": "",
+      "operations": "",
+      "cx_fulfillment": "",
+      "approver": ""
+    },
+    "_setup": "Enable Calendar API in same Google Cloud project as Drive. Uses same credentials. Add team email addresses above."
+  },
+  "email": {
+    "provider": "mock",
+    "from_address": "hello@kanjuinteriors.com",
+    "sendgrid_api_key": "",
+    "_setup": "Fallback if Klaviyo is not configured. Set provider to 'sendgrid' and add API key."
+  }
+}

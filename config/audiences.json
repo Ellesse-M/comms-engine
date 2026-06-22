@@ -1,0 +1,151 @@
+{
+  "audiences": {
+    "marketing": {
+      "label": "Marketing Lead",
+      "channel": "slack",
+      "tone": "energized, clear, action-oriented",
+      "detail_level": "full internal context",
+      "cares_about": [
+        "artisan story and brand narrative",
+        "creative asset requirements and deadlines",
+        "campaign launch sequence (social, email, blog)",
+        "photography and content production timeline",
+        "DTC vs B2B messaging differentiation",
+        "imagery status decision and photoshoot scheduling"
+      ],
+      "omit": [
+        "ERP/system setup details",
+        "fulfillment logistics",
+        "wholesale pricing or margin details"
+      ],
+      "format": "slack_message",
+      "sequencing_priority": 1,
+      "notes": "Needs the longest lead time. Content production starts immediately. Must respond to imagery status question within deadline.",
+      "requires_response": "imagery_status"
+    },
+    "operations": {
+      "label": "Operations Lead",
+      "channel": "slack",
+      "tone": "direct, structured, checklist-driven",
+      "detail_level": "full internal context",
+      "cares_about": [
+        "supplier outreach for product specs",
+        "product specs: dimensions, materials, care instructions, lead times",
+        "ERP vendor and product entry deadlines",
+        "site readiness - PDP build, imagery, copy",
+        "FAQ development",
+        "inventory arrival date and receiving plan"
+      ],
+      "omit": [
+        "marketing campaign creative direction",
+        "customer-facing brand storytelling",
+        "fulfillment packaging specifics"
+      ],
+      "format": "slack_message",
+      "sequencing_priority": 1,
+      "notes": "Parallel with Marketing. Must acquire specs from supplier and submit to shared doc before inventory arrives. System tracks spec submission deadline.",
+      "requires_response": "spec_submission"
+    },
+    "cx_fulfillment": {
+      "label": "CX and Fulfillment Lead",
+      "channel": "slack",
+      "tone": "clear, practical, detail-focused",
+      "detail_level": "full internal context with fulfillment specifics",
+      "cares_about": [
+        "launch date",
+        "product information packet (dims, weight, fragility)",
+        "special fulfillment requirements (packaging, shipping class)",
+        "expected order volume at launch",
+        "customer FAQ or anticipated questions",
+        "return/exchange considerations for new products"
+      ],
+      "omit": [
+        "brand narrative or artisan story details",
+        "marketing campaign sequencing",
+        "ERP configuration steps"
+      ],
+      "format": "slack_message",
+      "sequencing_priority": 2,
+      "notes": "Depends on Ops spec submission. System notifies CX when specs are available in shared doc."
+    },
+    "wholesale_accounts": {
+      "label": "Wholesale Accounts",
+      "channel": "email",
+      "tone": "warm, professional, sales-forward",
+      "detail_level": "need-to-know with clear CTAs",
+      "cares_about": [
+        "new product availability and launch date",
+        "ordering details (MOQs, lead times, wholesale pricing)",
+        "product imagery and line sheet",
+        "artisan story as a sell-through asset",
+        "pre-order or early access opportunity"
+      ],
+      "omit": [
+        "internal timelines or team assignments",
+        "operational setup details",
+        "DTC pricing or DTC campaign plans",
+        "margin or cost structure"
+      ],
+      "format": "email",
+      "sequencing_priority": 3,
+      "notes": "External. Goes live at or near launch. Can soft-launch to top accounts 1 week early.",
+      "deploy_via": "klaviyo",
+      "klaviyo_segment": "wholesale"
+    },
+    "trade_accounts": {
+      "label": "Trade / Designer Accounts",
+      "channel": "email",
+      "tone": "refined, knowledgeable, design-forward",
+      "detail_level": "moderate with emphasis on specs and sourcing story",
+      "cares_about": [
+        "new product availability and lead times",
+        "spec sheets (dimensions, materials, finishes)",
+        "artisan sourcing story as a design narrative for their clients",
+        "trade pricing and ordering process",
+        "high-res imagery for mood boards and client presentations"
+      ],
+      "omit": [
+        "internal timelines or team assignments",
+        "wholesale pricing or wholesale-specific terms",
+        "DTC campaign details",
+        "fulfillment logistics"
+      ],
+      "format": "email",
+      "sequencing_priority": 3,
+      "notes": "External. Designer audience values provenance and specification detail over promotional energy.",
+      "deploy_via": "klaviyo",
+      "klaviyo_segment": "trade"
+    },
+    "social_content": {
+      "label": "Social Launch Content",
+      "channel": "canva",
+      "tone": "warm, visual-first, design-literate",
+      "detail_level": "headline and caption copy only",
+      "cares_about": [
+        "artisan story hook for social",
+        "product highlight angles",
+        "launch date and availability CTA",
+        "brand-consistent messaging"
+      ],
+      "omit": [
+        "internal details of any kind",
+        "pricing specifics",
+        "technical product specs",
+        "B2B language"
+      ],
+      "format": "social_copy",
+      "sequencing_priority": 3,
+      "notes": "Copy feeds into Canva templates. Marketing lead handles final visual design.",
+      "deploy_via": "canva"
+    }
+  },
+  "global_settings": {
+    "brand_voice": "Kanju Interiors - artisan-sourced luxury home goods. Voice is warm, confident, design-literate. Never salesy or corporate. Think: a knowledgeable friend who curates beautiful things.",
+    "sensitivity_defaults": [
+      "Never share internal pricing, margins, or cost structures externally",
+      "Never reference team size or internal resource constraints externally",
+      "Artisan partner name and story must be confirmed before external comms",
+      "Inventory arrival dates are internal only - external comms reference launch date"
+    ]
+  }
+}

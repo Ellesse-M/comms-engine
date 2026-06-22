@@ -1,0 +1,29 @@
+{
+  "categories": {
+    "financial_exposure": {
+      "description": "Pricing, margins, cost structures, revenue projections that should stay internal",
+      "severity": "high",
+      "action": "Strip from external drafts. Flag if present in brief."
+    },
+    "operational_capacity": {
+      "description": "Team size, resource constraints, vendor dependencies that signal internal limitations",
+      "severity": "medium",
+      "action": "Omit from external comms. Reframe as capability, not constraint."
+    },
+    "unconfirmed_details": {
+      "description": "Artisan names, product names, dates, or claims not yet finalized",
+      "severity": "high",
+      "action": "Flag with [CONFIRM] placeholder. Do not present as fact."
+    },
+    "competitive_intelligence": {
+      "description": "Sourcing details, supplier terms, or strategic plans that benefit competitors",
+      "severity": "medium",
+      "action": "Share sourcing story (provenance), not sourcing terms (cost/exclusivity)."
+    },
+    "timeline_leakage": {
+      "description": "Internal milestones (inventory arrival, system cutover) appearing in external comms",
+      "severity": "medium",
+      "action": "External comms reference launch date only. Internal milestones stay internal."
+    }
+  }
+}
