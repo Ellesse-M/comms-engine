@@ -1,6 +1,6 @@
 # Comms Engine v3 — One Brief, Every Audience
 
-A multi-audience communications system with a gated workflow, human-in-the-loop approval, dependency tracking, and automated deployment to Slack, Klaviyo, Canva, and Google Drive.
+A multi-audience communications system with a gated workflow, human-in-the-loop approval, and automated deployment to Slack, Klaviyo, Canva, and Google Drive. Runs concurrently with the [Product Onboarding Pipeline](https://github.com/Ellesse-M/product-onboarding) as part of a unified product launch system.
 
 ## The Problem
 
@@ -10,28 +10,103 @@ This takes hours per launch. The judgment is high-value; the execution is repeti
 
 ## What This Does
 
-A single situation brief enters the pipeline. The system generates tailored drafts for every audience, runs a sensitivity scan and cross-audience consistency check, surfaces items that need human confirmation, tracks real-world dependencies (product specs, photography), and deploys approved comms through the channels the team already uses.
+A single situation brief enters the pipeline. The system generates tailored drafts for every audience, runs a sensitivity scan and cross-audience consistency check, surfaces items that need human confirmation, tracks real-world dependencies (product specs, photography, import logistics), and deploys approved comms through the channels the team already uses.
 
-### The Workflow
+## Unified Launch Workflow
+
+The Comms Engine and the [Product Onboarding Pipeline](https://github.com/Ellesse-M/product-onboarding) run as one integrated system. Communications and product operations launch simultaneously after Gate 1, with Marketing and Ops working in parallel on different tracks.
 
 ```
 PHASE 1: Generate (automated, ~60 sec, ~$0.12)
+    Comms Engine drafts all 6 audiences
+    Product Onboarding record created
     |
-GATE 1: Resolve flags + acknowledge risks (simultaneous, human)
+GATE 1: Resolve flags + acknowledge risks (human)
+    Confirm details, acknowledge risks
     |
-PHASE 2: Internal deploy -> Slack channels + Google Drive (automated)
+PHASE 2: Internal deploy + parallel workstreams
+    Slack briefs to all 3 teams + Drive docs created
     |
-TRACKING: Marketing imagery status + Ops spec submission (async, human)
-    |   - Path A: Images available -> proceed
-    |   - Path B: Sample on hand -> photoshoot deadline set
-    |   - Path C: No product -> ALERT all team + auto-book meeting + HOLD
+    +-------------------------------------------------------------+
+    |              TWO PARALLEL TRACKS                             |
+    |                                                              |
+    |  TRACK A: MARKETING              TRACK B: OPS               |
+    |  (Comms Engine scope)            (Onboarding Pipeline scope) |
+    |                                                              |
+    |  A1. Imagery status              B1. Vendor setup            |
+    |      +-- Path A: have images         ERP record, contacts,   |
+    |      +-- Path B: schedule shoot      payment terms           |
+    |      +-- Path C: BLOCKED ->                                  |
+    |          ALERT + meeting + HOLD  B2. Spec collection         |
+    |                                      from supplier           |
+    |  A2. Photography & assets                                    |
+    |      (if Path B: 2-week          B3. Landed cost calc        |
+    |       lead time)                     90-day avg ZAR/USD      |
+    |                                      Provisional flag        |
+    |                                                              |
+    |                                  B4. Pricing & margin        |
+    |                                      Retail/WS/Trade         |
+    |                                      auto-calculated         |
+    |                                                              |
+    |                                  B5. ERP product entry       |
+    |                                      Provisional pricing     |
+    +-------------------------------------------------------------+
+    | Both tracks must complete before continuing
+    +-------------------------------------------------------------+
+    |  CONVERGENCE: Pre-inventory requirements                     |
+    |                                                              |
+    |  C1. PDP Build (specs from B2 + photos from A2)              |
+    |      PDP completeness score >= 90%                           |
+    |                                                              |
+    |  C2. Import & Logistics (6 milestones)                       |
+    |      Supplier invoice -> collection -> booked ->             |
+    |      ship date -> arrival date -> broker invoices             |
+    |                                                              |
+    |      IF arrival date conflicts with campaign launch date     |
+    |      -> ALERT all team + auto-book meeting + HOLD            |
+    |                                                              |
+    |  C3. Price revaluation (when broker invoices arrive)          |
+    |      Recalculate landed cost with actuals                    |
+    |      Update retail/WS/trade if delta > 5%                   |
+    |      Remove PROVISIONAL flag                                 |
+    +-------------------------------------------------------------+
     |
-GATE 2: Single approver reviews all external drafts (per-draft accept/reject)
+    +-------------------------------------------------------------+
+    |  POST-INVENTORY                                              |
+    |                                                              |
+    |  D1. Inventory receipt & QC                                  |
+    |      (blocked until arrival date confirmed)                  |
+    |                                                              |
+    |  D2. Site QA                                                 |
+    |      Test purchase, verify FINAL pricing                     |
+    |      (blocked until revaluation complete)                    |
+    |                                                              |
+    |  -> CX/Fulfillment notified when both complete               |
+    +-------------------------------------------------------------+
+    | All complete + imagery clear + pricing final
     |
-PHASE 3: External deploy -> Klaviyo + Canva + Google Drive (automated)
+GATE 2: External draft review (single approver)
+    Per-draft accept/reject (wholesale, trade, social)
+    Manual edit loop for rejected drafts
+    |
+PHASE 3: External deploy (automated)
+    +-- Klaviyo -> wholesale + trade draft campaigns
+    +-- Canva -> social posts + visual assets from brand templates
+    +-- Drive -> line sheets, spec sheets, content calendar
+    |
+GO-LIVE
+    All gates passed, pricing is FINAL, inventory on hand
+    |
+DONE
 ```
 
-### Architecture Decisions
+### Two Alert Triggers
+
+**Imagery blocked (Path C):** Marketing reports that product imagery cannot be obtained before launch. System alerts all team members, auto-books a meeting via Google Calendar within 48 hours, and holds Phase 3 until a new launch date is confirmed.
+
+**Arrival date conflict:** When the import arrival date is entered and it falls after the campaign launch date, the system fires the same escalation: alert all teams, auto-book a meeting, hold Phase 3, recalculate all downstream dates when a new launch date is set.
+
+## Architecture Decisions
 
 | Step | Uses LLM? | Why |
 |------|-----------|-----|
@@ -78,7 +153,7 @@ On Windows, replace `export` with `$env:ANTHROPIC_API_KEY = "your-key-here"` in 
 ## Project Structure
 
 ```
-comms-engine-v3/
+comms-engine/
 |-- main.py                          # CLI entry point (Phase 1)
 |-- app.py                           # Streamlit dashboard (full workflow)
 |-- scheduler.py                     # Background reminder service
@@ -110,7 +185,6 @@ comms-engine-v3/
 |   |-- drive_integration.py         # Shared documents
 |-- examples/
 |   |-- kanju_launch.md              # Demo scenario with commentary
-|-- docs/
 |-- output/                          # Generated at runtime
 |-- state/                           # Workflow persistence (generated)
 ```
@@ -123,19 +197,28 @@ comms-engine-v3/
 | Klaviyo | Wholesale + trade email campaigns | Private API key | Mock until configured |
 | Canva Connect | Social post designs from brand templates | OAuth token | Mock until configured |
 | Google Drive | Shared docs (launch briefs, specs, line sheets) | Service account | Mock until configured |
-| Google Calendar | Auto-book meetings (imagery blocked) | Same service account | Mock until configured |
+| Google Calendar | Auto-book meetings (imagery blocked, arrival conflict) | Same service account | Mock until configured |
 
 All integrations degrade gracefully to mock mode. Configure by adding credentials to `config/integrations.json`.
 
 ## Demo Scenario
 
-The included example is a new artisan partner launch for Kanju Interiors (luxury home goods), with 6 audiences spanning 3 internal teams and 3 external channels. A 6-week timeline with week-3 inventory dependency creates a real sequencing constraint. The imagery decision tree and spec submission tracking demonstrate the system's ability to handle async dependencies across a small team.
+The included example is a new artisan partner launch for Kanju Interiors (luxury home goods), with 6 audiences spanning 3 internal teams and 3 external channels. A 6-week timeline with week-3 inventory dependency creates a real sequencing constraint. The imagery decision tree, spec submission tracking, and arrival date conflict detection demonstrate the system's ability to handle async dependencies across a small team.
 
 See `examples/kanju_launch.md` for the full scenario and design rationale.
 
 ## Cost
 
 Phase 1 generation (8 API calls to Claude Sonnet 4.6) costs approximately $0.10-0.20 per run. At 10 runs per month, total API cost is $1-2/month. The time this replaces is 2-4 hours of senior ops labor per launch.
+
+## Related
+
+This system is one half of a unified product launch engine:
+
+- **Comms Engine v3** (this repo) — handles communications: audience-specific drafts, sensitivity scanning, cross-audience QA, approval gates, and deployment to Slack/Klaviyo/Canva
+- **[Product Onboarding Pipeline](https://github.com/Ellesse-M/product-onboarding)** — handles product operations: landed cost calculation (with live 90-day ZAR/USD rates), two-pass pricing, 11-stage onboarding lifecycle, import logistics, PDP scoring, vendor scorecards
+
+The two systems run concurrently. Marketing and Ops work in parallel after internal deploy. Go-live in the Onboarding Pipeline auto-generates a brief that feeds back into the Comms Engine.
 
 ## Built With
 
